@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ujjwal | Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background:#0a0a0a;
+  color:#fff;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Navbar */
+nav {
+  position:fixed; top:0; left:0; width:100%;
+  background:rgba(20,20,20,.95);
+  display:flex; justify-content:center; gap:2rem;
+  padding:1rem; z-index:1000; backdrop-filter:blur(8px);
+}
+nav a { color:#fff; text-decoration:none; font-weight:500; position:relative; transition:0.3s; }
+nav a:hover { color:#0ff; }
+nav a::after {
+  content:''; position:absolute; bottom:-5px; left:0; width:0%; height:2px; background:#0ff; transition:.3s;
+}
+nav a:hover::after { width:100%; }
+
+/* Hero */
+.hero {
+  height:100vh; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  position:relative; overflow:hidden;
+}
+.hero h1 {
+  font-size:3rem; background:linear-gradient(90deg,#0ff,#ff0,#f0f);
+  -webkit-background-clip:text; color:transparent; animation:glow 2s infinite alternate;
+}
+@keyframes glow { from{text-shadow:0 0 10px #0ff} to{text-shadow:0 0 20px #ff0} }
+.hero p { font-size:1.2rem; margin:1rem 0; color:#bbb; }
+.btn { padding:10px 20px; border:2px solid #0ff; background:transparent; color:#0ff; cursor:pointer; border-radius:8px; transition:.3s; }
+.btn:hover { background:#0ff; color:#000; }
+
+/* Hero title */
+.hero-title {
+  font-size: 3.5rem;
+  text-align: center;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  display: inline-block;
+  letter-spacing: 2px;
+}
+
+/* Letter-by-letter fade-in (clean, no box, no glow) */
+.highlight span {
+  display: inline-block;
+  opacity: 0;
+  color: #fff;          /* simple white */
+  animation: fadeInLetter 0.8s forwards;
+  border: none; /* remove any border */
+  box-shadow: none; /* remove any box shadow */
+  background: none; /* remove any background */
+}
+@keyframes fadeInLetter {
+  0% { opacity: 0; transform: translateY(-15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Rainbow glow animation */
+@keyframes rainbowGlow {
+  0% {
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff, 0 0 30px #ffdd00;
+  }
+  50% {
+    text-shadow: 0 0 20px #00ffff, 0 0 30px #ffdd00, 0 0 40px #ff0000;
+  }
+  100% {
+    text-shadow: 0 0 30px #ffdd00, 0 0 40px #ff0000, 0 0 50px #ff00ff;
+  }
+}
+
+/* Bounce-in animation */
+@keyframes bounceIn {
+  0% { transform: translateY(-50px) scale(0.8); opacity: 0; }
+  60% { transform: translateY(10px) scale(1.05); opacity: 1; }
+  80% { transform: translateY(-5px) scale(0.95); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Slide-in animation */
+@keyframes slideIn {
+  0% { opacity:0; transform: translateY(-50px); }
+  100% { opacity:1; transform: translateY(0); }
+}
+
+/* Typewriter text in clean white with blinking caret */
+#typewriter {
+  font-size: 1.5rem;
+  font-weight: 600;
+  min-height: 50px;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #fff;
+  position: relative;
+}
+#typewriter::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  margin-left: 2px;
+  background: #fff;
+  vertical-align: bottom;
+  animation: blinkCaret 0.7s step-end infinite;
+}
+@keyframes blinkCaret {
+  50% { background-color: transparent; }
+}
+
+/* Crowded floating background logos */
+.floating-logos {
+  position:absolute; inset:0; overflow:hidden; z-index:-1;
+}
+.floating-logos img {
+  position:absolute; width:50px; opacity:0.3; animation:floatRandom 30s linear infinite;
+}
+@keyframes floatRandom {
+  0% { transform: translate(0,0) rotate(0deg); }
+  25% { transform: translate(50vw,20vh) rotate(90deg); }
+  50% { transform: translate(-40vw,60vh) rotate(180deg); }
+  75% { transform: translate(30vw,-30vh) rotate(270deg); }
+  100% { transform: translate(0,0) rotate(360deg); }
+}
+
+/* Sections */
+section { padding:100px 10%; text-align:center; }
+h2 { font-size:2rem; margin-bottom:2rem; color:#0ff; }
+
+/* About + Photo */
+.about { display:flex; align-items:center; gap:2rem; flex-wrap:wrap; }
+.about img { width:250px; border-radius:20px; box-shadow:0 0 25px #0ff; }
+.about-text { flex:1; text-align:left; }
+
+/* Skills */
+.skills-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(80px,1fr));
+  gap:2rem; align-items:center; justify-items:center;
+}
+.skills-grid a { display:block; }
+.skills-grid img { width:80px; transition:.3s; cursor:pointer; }
+.skills-grid img:hover { transform:scale(1.2); filter:drop-shadow(0 0 10px #0ff); }
+
+/* Certificates */
+.certificates-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.5rem;
+}
+.cert-card {
+  background:#111; padding:20px; border-radius:12px; transition:.3s;
+}
+.cert-card:hover { transform:scale(1.05); box-shadow:0 0 15px #0ff; }
+.cert-card img { width:200px; height:auto; margin-bottom:10px; }
+
+/* Gallery Section */
+.gallery {
+  display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;
+}
+.gallery img { width:250px; height:140px; object-fit:cover; border-radius:12px; transition:.3s; }
+.gallery img:nth-child(4) { object-position: top center; }
+.gallery img:hover { transform:scale(1.05); filter:drop-shadow(0 0 15px #0ff); }
+
+/* Projects Section */
+.projects-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1.5rem;
+  justify-items:center;
+}
+.project-card {
+  background:#111;
+  padding:20px;
+  border-radius:12px;
+  transition:0.3s;
+  text-align:left;
+  width:100%;
+}
+.project-card:hover { transform:scale(1.05); box-shadow:0 0 15px #0ff; }
+.project-card img { width:100%; border-radius:12px; margin-bottom:10px; }
+.project-card h4 { margin-bottom:8px; color:#0ff; }
+.project-card p { color:#bbb; font-size:0.95rem; }
+
+/* Education */
+.education-card { background:#111; padding:20px; border-radius:12px; margin-bottom:1rem; text-align:left; }
+
+/* Contact */
+form { max-width:500px; margin:auto; display:flex; flex-direction:column; gap:1rem; }
+input, textarea { padding:10px; border:none; border-radius:8px; }
+form button { background:#0ff; border:none; padding:10px; border-radius:8px; cursor:pointer; }
+
+/* Responsive */
+@media(max-width:768px){
+  .about { flex-direction:column; text-align:center; }
+  .about-text { text-align:center; }
+  .hero-title {
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+  #typewriter {
+    font-size: 1rem;
+  }
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#certificates">Certificates</a>
+  <a href="#projects">Projects</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+<h1 class="hero-title" id="greeting-text"><span class="highlight">Hi, I'm</span> <span style="color:#0ff;">Ujjwal 🚀</span></h1>
+  <p id="typewriter"></p>
+  <a href="ujjwalresume.pdf" download class="btn">Download Resume</a>
+  <div class="floating-logos" id="floating-logos"></div>
+</section>
+
+
+
+<!-- About -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="about">
+    <img src="./Screenshot_2025-09-05_232826-removebg-preview.png" alt="My Photo">
+    <h3>Ujjwal Srivastava</h3>
+    <div class="about-text">
+      <p>I am a pre-final year engineering graduate with good problem-solving skills proficient in C, C++, Python, JavaScript, HTML & CSS Node.js Express etc... Always ready to learn new technologies.</p>
+      <p>Also an Excellent Video Editor and passionate in Logo Designing, Thumbnails, Content Writing, and Photo Editing.</p>
+      <p><b>"Coder by Profession & Video Editor by Passion" ⚡</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <!-- Existing skill icons -->
+    <a href="https://www.cprogramming.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C"></a>
+    <a href="https://isocpp.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++"></a>
+    <a href="https://www.python.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"></a>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"></a>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"></a>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3"></a>
+    <a href="https://reactjs.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"></a>
+    <a href="https://reactnative.dev/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/reactnative/reactnative-original.svg" alt="React Native"></a>
+    <a href="https://nodejs.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js"></a>
+    <a href="https://expressjs.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express"></a>
+    <a href="https://www.nginx.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" alt="Nginx"></a>
+    <a href="https://www.mongodb.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB"></a>
+    <a href="https://www.mysql.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"></a>
+    <a href="https://www.postman.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman"></a>
+    <a href="https://opencv.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" alt="OpenCV"></a>
+    <a href="https://pandas.pydata.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas"></a>
+    <a href="https://www.adobe.com/products/photoshop.html" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" alt="Photoshop"></a>
+    <a href="https://www.canva.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Canva"></a>
+    <a href="https://github.com/Ujjwal15-coder/Tic-Tac-Toe" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"></a>
+    <a href="https://github.com/Ujjwal15-coder/Rock-Paper-Scissor-Game" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"></a>
+    <a href="https://github.com/Ujjwal15-coder/Retrival-AI-Web-page-design" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"></a>
+    <a href="https://leetcode.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/leetcode/leetcode-original.svg" alt="LeetCode"></a>
+  </div>
+</section>
+
+
+<!-- Certificates -->
+<section id="certificates">
+  <h2>Licenses & Certifications</h2>
+  <div class="certificates-grid">
+    <div class="cert-card" data-aos="zoom-in">
+      <img src="GUVI HCL 48 hrs hackathon.jpg" alt="GUVI HCL 48 hrs Hackathon">
+      <h4>GUVI HCL 48 hrs Hackathon</h4>
+      <p>GUVI · 2024</p>
+    </div>
+    <div class="cert-card" data-aos="zoom-in">
+      <img src="Hackerank JavaScript Certificate.jpg" alt="HackerRank JavaScript Certificate">
+      <h4>JavaScript Certificate</h4>
+      <p>HackerRank · 2024</p>
+    </div>
+    <div class="cert-card" data-aos="zoom-in">
+      <img src="Ideathon spark to startup.jpg" alt="Ideathon Spark to Startup">
+      <h4>Ideathon Spark to Startup</h4>
+      <p>Ideathon · 2024</p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects-grid">
+    <!-- Tic-Tac-Toe Project -->
+    <div class="project-card">
+      <a href="https://tic-tac-toe-beryl-eight.vercel.app/" target="_blank">
+        <img src="Screenshot 2025-09-05 235549.png" alt="Tic-Tac-Toe Game">
+        <h4>Tic-Tac-Toe Game</h4>
+      </a>
+      <p>A classic Tic-Tac-Toe game implemented using HTML, CSS, and JavaScript.</p>
+    </div>
+    <!-- Rock-Paper-Scissor Project -->
+    <div class="project-card">
+      <a href="https://rock-paper-scissor-game-swart-seven.vercel.app/" target="_blank">
+        <img src="Screenshot 2025-08-10 135206.png" alt="Rock-Paper-Scissor Game">
+        <h4>Rock-Paper-Scissor Game</h4>
+      </a>
+      <p>A simple Rock-Paper-Scissors game built with HTML, CSS, and JavaScript.</p>
+    </div>
+    <!-- Retrival AI Web Page Design -->
+    <div class="project-card">
+      <a href="https://retrival-ai-web-page-design.vercel.app/" target="_blank">
+        <img src="Screenshot 2025-09-05 235405.png" alt="Retrival AI Web Page Design">
+        <h4>Retrival AI Web Page Design</h4>
+      </a>
+      <p>A web page design project focused on AI retrieval systems.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Gallery -->
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="WhatsApp Image 2025-09-06 at 00.19.06_17206660.jpg" alt="Gallery 1">
+    <img src="WhatsApp Image 2025-09-06 at 00.19.07_946e2015.jpg" alt="Gallery 2">
+    <img src="WhatsApp Image 2025-09-06 at 00.19.07_adc70ec0.jpg" alt="Gallery 3">
+    <img src="WhatsApp Image 2025-09-06 at 00.19.08_380000d8.jpg" alt="Gallery 4">
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <h2>Education</h2>
+  <div class="education-card" data-aos="fade-right">
+    <h3>Babu Banarasi Das Northern India Institute of Technology</h3>
+    <p>B.Tech, Computer Science (2023 - 2027) | Grade: 8.24</p>
+  </div>
+  <div class="education-card" data-aos="fade-left">
+    <h3>Udaya Public School, Ayodhya</h3>
+    <p>Intermediate (2021 - 2023) | Grade: 85.6%</p>
+  </div>
+</section>
+
+<!-- Contact -->
+  <section id="contact">
+    <h2>Get In Touch 🌐</h2>
+    <p><i class="fab fa-twitter"></i> &nbsp;&nbsp;&nbsp; <a href="https://www.linkedin.com/in/ujjwal-srivastava-844034328?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin"></i></a> &nbsp;&nbsp;&nbsp; <a href="https://www.instagram.com/moody_ujjwal_/" target="_blank"><i class="fab fa-instagram"></i></a></p>
+    <p>🏆 Coding Profiles: LeetCode | GeeksforGeeks</p>
+  </section>
+
+  <section id="quote" style="margin: 50px 0; text-align: center;">
+    <p id="passion-quote" style="font-size: 3.5rem; font-family: cursive; color: #ff69b4; text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493, 0 0 45px #ff69b4; animation: pulseGlow 3s ease-in-out infinite alternate;">"Feel Your Passion"</p>
+  </section>
+
+  <style>
+    @keyframes pulseGlow {
+      0% {
+        text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493, 0 0 45px #ff69b4;
+        color: #ff69b4;
+      }
+      50% {
+        text-shadow: 0 0 30px #ff1493, 0 0 45px #ff69b4, 0 0 60px #ff1493;
+        color: #ff1493;
+      }
+      100% {
+        text-shadow: 0 0 45px #ff69b4, 0 0 60px #ff1493, 0 0 75px #ff69b4;
+        color: #ff69b4;
+      }
+    }
+  </style>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+AOS.init({ duration:1000, once:true });
+
+// Split greeting text into letters
+const greeting = document.querySelector(".highlight");
+greeting.innerHTML = greeting.textContent
+  .split("")
+  .map((letter, idx) => `<span style="animation-delay:${idx*0.08}s">${letter}</span>`)
+  .join("");
+
+// Typewriter text in simple white
+const typewriterText = [
+  { text: "Passionate Web Developer" },
+  { text: "Tech Explorer" },
+  { text: "Lifelong Learner" }
+];
+
+let i = 0, j = 0, currentText = '', isDeleting = false;
+const typeSpeed = 100, eraseSpeed = 50, delayBetween = 1500;
+
+function typeWriter() {
+  const element = document.getElementById('typewriter');
+  
+  if (!isDeleting && j < typewriterText[i].text.length) {
+    currentText += typewriterText[i].text[j];
+    element.innerHTML = currentText;
+    j++;
+    setTimeout(typeWriter, typeSpeed);
+  } else if (isDeleting && j > 0) {
+    currentText = currentText.slice(0, -1);
+    element.innerHTML = currentText;
+    j--;
+    setTimeout(typeWriter, eraseSpeed);
+  } else {
+    isDeleting = !isDeleting;
+    if (!isDeleting) i = (i + 1) % typewriterText.length;
+    setTimeout(typeWriter, delayBetween);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  typeWriter();
+});
+
+// Floating logos
+const logos = [
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/reactnative/reactnative-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+];
+
+const container = document.getElementById("floating-logos");
+for(let i=0;i<50;i++){
+  const img = document.createElement("img");
+  img.src = logos[Math.floor(Math.random()*logos.length)];
+  img.style.left = Math.random()*100 + "vw";
+  img.style.top = Math.random()*100 + "vh";
+  img.style.width = (30 + Math.random()*50) + "px";
+  img.style.animationDuration = (20 + Math.random()*30) + "s";
+  img.style.opacity = 0.2 + Math.random()*0.3;
+  container.appendChild(img);
+}
+</script>
+</body>
+</html>
